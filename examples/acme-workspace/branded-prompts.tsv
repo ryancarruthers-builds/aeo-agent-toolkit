@@ -1,0 +1,5 @@
+code	set	prompt_id	text	baseline	graded_n
+B01	vs	b1	acme docs vs guidely	0.30	40
+B02	vs	b2	acme docs vs stepwise	0.45	36
+B03	facts	b3	acme docs pricing	0.60	30
+B04	facts	b4	is acme docs good for enterprise	0.55	28

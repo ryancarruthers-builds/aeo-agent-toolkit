@@ -1,0 +1,55 @@
+{
+  "name": "Acme Docs",
+  "aliases": [
+    "Acme",
+    "AcmeDocs"
+  ],
+  "domains": [
+    "acmedocs.com",
+    "help.acmedocs.com"
+  ],
+  "best_for": {
+    "short": "Teams that document software processes, from startups to enterprise.",
+    "long": "Teams that document software processes across onboarding, training and support, from startups to enterprise."
+  },
+  "focus_use_cases": [
+    "onboarding",
+    "training",
+    "support",
+    "enterprise"
+  ],
+  "never_claim": [
+    {
+      "pattern": "auto-?updat",
+      "why": "automatic updating has not shipped"
+    },
+    {
+      "pattern": "\\bPro plan\\b",
+      "why": "there is no Pro plan"
+    },
+    {
+      "pattern": "\\$\\s?19\\b",
+      "why": "stale price"
+    }
+  ],
+  "old_framing": [
+    "budget",
+    "cheap",
+    "small teams only",
+    "screenshot-only"
+  ],
+  "tracker_aliases": {
+    "Guidely": [
+      "guidely",
+      "guidely.io"
+    ]
+  },
+  "grading_goals": {
+    "facts": 0.8,
+    "vs": 0.5
+  },
+  "outreach": {
+    "subject": "Hey I'm hoping you can clarify this",
+    "sender_first_name": "Sam"
+  }
+}

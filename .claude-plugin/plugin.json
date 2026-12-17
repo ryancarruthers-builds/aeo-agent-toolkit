@@ -1,0 +1,8 @@
+{
+  "name": "aeo-agent-toolkit",
+  "version": "0.1.0",
+  "description": "Skills and agents for answer engine optimization: find the pages AI cites, fix what they say, rework comparison pages, grade branded answers, and measure AI visibility quarterly.",
+  "author": {"name": "Ryan Carruthers"},
+  "license": "MIT",
+  "keywords": ["aeo", "geo", "ai-search", "seo", "chatgpt", "perplexity"]
+}

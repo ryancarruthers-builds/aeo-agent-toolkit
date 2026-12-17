@@ -1,0 +1,4 @@
+# competitor domains, one per line
+guidely.io
+stepwise.app
+flowcapture.com

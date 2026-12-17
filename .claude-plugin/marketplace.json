@@ -1,0 +1,7 @@
+{
+  "name": "aeo-agent-toolkit",
+  "owner": {"name": "Ryan Carruthers"},
+  "plugins": [
+    {"name": "aeo-agent-toolkit", "source": "./", "description": "Skills and agents for answer engine optimization (AEO)."}
+  ]
+}

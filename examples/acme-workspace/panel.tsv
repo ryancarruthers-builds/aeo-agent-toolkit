@@ -1,0 +1,9 @@
+code	prompt_id	cluster	in_goal	keyword	weight	named_tool	prompt_text
+01	p1	Onboarding	yes	employee onboarding software	600		Best employee onboarding software for growing teams
+02	p2	Onboarding	yes	sop software	250		Best sop software for growing teams
+03	p3	Onboarding	yes	process documentation tools	1300		Best process documentation tools for growing teams
+04	p4	Onboarding	yes	training guide maker	90		Best training guide maker for growing teams
+05	p5	Enterprise	yes	enterprise documentation platform	90		Best enterprise documentation platform for growing teams
+06	p6	Enterprise	yes	soc 2 documentation tool	90		Best soc 2 documentation tool for growing teams
+07	p7	Enterprise	yes	sso knowledge base	600		Best sso knowledge base for growing teams
+08	p8	Onboarding	yes	guidely alternatives	400	Guidely	Guidely alternatives
