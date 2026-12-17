@@ -64,7 +64,7 @@ I built these to run AI-search work at a B2B SaaS company in 2026, then rewrote 
 Install as a Claude Code plugin:
 
 ```
-/plugin marketplace add ryancarr678-maker/aeo-agent-toolkit
+/plugin marketplace add ryancarruthers-builds/aeo-agent-toolkit
 /plugin install aeo-agent-toolkit@aeo-agent-toolkit
 ```
 
