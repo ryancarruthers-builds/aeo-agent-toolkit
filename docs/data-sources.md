@@ -17,11 +17,13 @@ The skills need AI answers and the pages those answers cite, for a fixed set of 
 ```
 `n` = answers to the prompt; `r` = answers that name the brand.
 
-**Answers** (branded-answer-grading, compare-page-review): `answers.json`
+**Answers** (prompt-research, branded-answer-grading, compare-page-review): `answers.json`
 ```json
 [{"id": "a1", "prompt_id": "p1", "base_prompt": "acme vs rival", "model": "ChatGPT", "created_at": "2026-12-07",
-  "response": "full answer text", "sources": [{"url": "https://...", "normalized_url": "example.com/page"}]}]
+  "response": "full answer text", "mentioned": true,
+  "sources": [{"url": "https://...", "normalized_url": "example.com/page"}]}]
 ```
+`mentioned` = the answer names your brand (prompt-research uses it; most trackers flag it). For a topic sweep, `response` can be left out: sources and `prompt_id` are enough.
 
 `normalized_url` = the URL without scheme, `www.` or a trailing slash.
 

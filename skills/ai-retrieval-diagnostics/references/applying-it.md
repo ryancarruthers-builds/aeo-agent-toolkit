@@ -39,6 +39,6 @@ Reading the fan-out queries tells you whether a model names you. Don't stop ther
 
 ## Where the work goes next
 
-This skill diagnoses; others execute.
+This skill diagnoses one term in depth; `prompt-research` sorts a whole topic first. Others execute.
 - Game one (vocabulary): earned coverage. `ai-citation-sources` finds the lists and comparisons to get on; `publisher-outreach` drafts the asks.
 - Game two (conversion): one tight page per intent. Consolidate pages that answer the same claim, and for comparison pages use `compare-page-review`.

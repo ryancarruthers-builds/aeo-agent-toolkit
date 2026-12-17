@@ -7,39 +7,40 @@ I built these to run AI-search work at a B2B SaaS company in 2026, then rewrote 
 ## The workflow
 
 ```
-            ai-retrieval-diagnostics
-     "why aren't we cited for this term?"
-                    │
-      ┌─────────────┴──────────────┐
-      ▼                            ▼
- not in the model's          retrieved, not cited
- shortlist (game one)        (game two)
-      │                            │
-      ▼                            ▼
- ai-citation-sources  ───►  compare-page-review
- which pages shape the       which sections of our page
- answers, and what to do     AI copies, and what to change
-      │
-      ▼
- publisher-outreach
- exact-edit emails to the publishers
-      │
-      ▼
- branded-answer-grading (monthly) ─► ai-visibility-review (quarterly)
- is AI right about us?               did the work move the numbers?
+                     prompt-research
+      "why doesn't AI name us for this topic?"
+        sweep 10–20 prompts, find the pages AI keeps choosing
+                            │
+      ┌─────────────────────┼──────────────────────┐
+      ▼                     ▼                      ▼
+  retrieval             consensus               framing
+  engines don't         they find us, but       we're named, in the
+  find our pages        third parties don't     wrong slot or with
+      │                 recommend us            wrong facts
+      ▼                     │                      │
+  ai-retrieval-             ▼                      ▼
+  diagnostics          ai-citation-sources    compare-page-review
+                            │
+                            ▼
+                     publisher-outreach
+
+  then, on a schedule:
+  branded-answer-grading (monthly)  ─►  ai-visibility-review (quarterly)
+  is AI right about us?                 did the work move the numbers?
 ```
 
 ## The skills
 
 | Skill | What it does | What it replaces |
 |---|---|---|
+| [prompt-research](skills/prompt-research) | The starting point. Sweeps a topic's prompts, finds the pages engines cite across the most prompts, and sorts each prompt into retrieval, consensus or framing, since each needs a different kind of work. Profiles the pages AI keeps choosing against pages it retrieved once and dropped. An optional deep trace proves which passage an answer lifted. | Rewriting your own page when the real problem is that no third party recommends you |
 | [ai-citation-sources](skills/ai-citation-sources) | Pulls every page AI cites for a topic, tags who owns it, sends parallel agents to read the top 40, and ranks each page with one of Ahrefs' 9 AEO plays. | Reading dozens of cited pages by hand and guessing which ones matter |
 | [cited-page-fact-checker](agents/cited-page-fact-checker.md) (agent) | Reads one batch of cited pages, quotes what each says about the brand, flags wrong facts against the fact sheet and picks the play. Runs four at a time. | An analyst afternoon per batch |
 | [publisher-outreach](skills/publisher-outreach) | Drafts one email per page with the exact edits inline (`[-old-]` → `[+new+]`), only to fields the page already has. A linter blocks unshipped claims, stale prices and links. Never sends. | Generic "please add us" pitches that get ignored |
 | [compare-page-review](skills/compare-page-review) | Codes every AI answer for "<brand> vs X", builds a heat map of which page sections AI copies, and drafts copy changes with one measurable goal. Re-measures after five weeks. | Rewriting comparison pages on instinct |
 | [branded-answer-grading](skills/branded-answer-grading) | Monthly: parallel agents grade every branded answer Correct/Wrong/Outdated and every "vs" answer Win/Loss/Tie, and trace repeated wrong claims to the page that carries them. | Spot-checking a few answers and hoping |
 | [ai-visibility-review](skills/ai-visibility-review) | Quarterly: demand-weighted mention rate per cluster against a locked baseline and the leading competitor, plus a check of whether each shipped page got cited. | Share-of-voice charts nobody can act on |
-| [ai-retrieval-diagnostics](skills/ai-retrieval-diagnostics) | Decides whether a term is a vocabulary problem (no page work will help) or a citation problem (fixable in weeks) before anyone spends money. Built on Suganthan Mohanadasan's network-traffic research. | Schema and llms.txt projects sold as AI-visibility fixes |
+| [ai-retrieval-diagnostics](skills/ai-retrieval-diagnostics) | For retrieval problems: decides whether a term is a vocabulary problem (no page work will help) or a citation problem (fixable in weeks) before anyone spends money. Built on Suganthan Mohanadasan's network-traffic research. | Schema and llms.txt projects sold as AI-visibility fixes |
 
 ## What I learned building them
 
@@ -47,6 +48,7 @@ I built these to run AI-search work at a B2B SaaS company in 2026, then rewrote 
 - **Your own page can spread wrong facts about a competitor.** On one comparison page, answers citing it repeated a stale competitor fact 79% of the time, against 38% for answers that didn't. AI copies a page as faithfully when it's wrong as when it's right.
 - **Where AI copies from changes page by page.** One page's lifts came mostly from its FAQs; the next one's came from the comparison table and hero card. You have to measure each page rather than reuse the last page's answer.
 - **Measurement drifts unless the method is locked.** A tracker adding 37 brands mid-quarter changed who "led" two clusters without one answer changing. The review skill pins the window, the prompt set, the weights and the edge cases (a named tool on its own "alternatives" prompt counts as zero), and says out loud when tracking changes.
+- **Cited is not used, and used is not named.** In one pilot, a brand's own listicle was cited in 8 answers and supplied text to 2, and both times the answer took its lines about competitors. A page rewrite can't make an engine recommend a brand nobody else recommends, so prompt-research checks consensus before anyone touches copy.
 - **Mention and accuracy are different problems.** Being named often while AI quotes a price retired two years ago is its own failure. The grading skill measures that directly.
 
 ## How it's built
@@ -84,6 +86,7 @@ python3 ../../skills/branded-answer-grading/scripts/score_grades.py sample-grade
 - The nine AEO plays come from [Ahrefs' AEO course](https://ahrefs.com/academy) (Sam Oh, 2026).
 - `ai-retrieval-diagnostics` distils [Suganthan Mohanadasan's](https://suganthan.com) teardowns of ChatGPT and Perplexity network traffic; every finding links to his posts.
 - The ChatGPT fan-out method uses the [Query Fanout extension](https://queryfanout.com/extension).
+- prompt-research's page profile follows FeatGEO ("Think Before Writing", Liu and Xu, 2026, arXiv 2604.19113), and its traps draw on Ahrefs' AI citation studies and iPullRank's AI Search Manual.
 
 ## About
 
